@@ -26,6 +26,7 @@
             max-width: 450px;
             box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.05);
             border: 1px solid #e7e5e4;
+            box-sizing: border-box;
         }
         .auth-logo {
             text-align: center;
@@ -33,6 +34,7 @@
             font-weight: 800;
             color: #ea580c;
             margin-bottom: 30px;
+            cursor: pointer;
         }
         .auth-logo i {
             margin-right: 8px;
@@ -89,10 +91,34 @@
             outline: none;
             font-size: 0.95rem;
             transition: 0.2s;
+            box-sizing: border-box;
+            background: #ffffff;
+            color: #1c1917;
         }
         .input-wrapper input:focus {
             border-color: #ea580c;
             box-shadow: 0 0 0 3px rgba(234, 88, 12, 0.1);
+        }
+        .input-wrapper input[type="date"] {
+            padding-left: 40px;
+        }
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 15px;
+        }
+        .checkbox-group input[type="checkbox"] {
+            width: 16px;
+            height: 16px;
+            cursor: pointer;
+        }
+        .checkbox-group label {
+            margin-bottom: 0;
+            font-weight: normal;
+            font-size: 0.85rem;
+            color: #57534e;
+            cursor: pointer;
         }
         .btn-auth-submit {
             width: 100%;
@@ -115,7 +141,7 @@
 <body id="auth-page">
 
     <div class="auth-container">
-        <div class="auth-logo">
+        <div class="auth-logo" onclick="location.href='index.html'" title="메인으로 돌아가기">
             <i class="fas fa-utensils"></i> AI Recipe Master
         </div>
 
@@ -124,12 +150,13 @@
             <button id="tab-register" class="auth-tab" onclick="switchTab('register')">회원가입</button>
         </div>
 
+        <!-- 로그인 섹션 -->
         <div id="login-section">
             <div class="form-group">
-                <label for="loginId">이메일 주소</label>
+                <label for="loginId">아이디 (ID)</label>
                 <div class="input-wrapper">
-                    <i class="fas fa-envelope"></i>
-                    <input type="email" id="loginId" placeholder="example@email.com">
+                    <i class="fas fa-id-badge"></i>
+                    <input type="text" id="loginId" placeholder="아이디를 입력하세요">
                 </div>
             </div>
             <div class="form-group">
@@ -142,7 +169,40 @@
             <button class="btn-auth-submit" onclick="doLogin()">로그인하기</button>
         </div>
 
+        <!-- 회원가입 섹션 -->
         <div id="register-section" style="display: none;">
+            <div class="form-group">
+                <label for="regUsername">User Name</label>
+                <div class="input-wrapper">
+                    <i class="fas fa-user"></i>
+                    <input type="text" id="regUsername" placeholder="사용할 User Name을 입력하세요">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="regUserId">ID</label>
+                <div class="input-wrapper">
+                    <i class="fas fa-id-badge"></i>
+                    <input type="text" id="regUserId" placeholder="사용할 ID를 입력하세요">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="regName">이름</label>
+                <div class="input-wrapper">
+                    <i class="fas fa-signature"></i>
+                    <input type="text" id="regName" placeholder="실명을 입력하세요">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="regBirthdate">생년월일</label>
+                <div class="input-wrapper">
+                    <i class="fas fa-calendar-alt"></i>
+                    <input type="date" id="regBirthdate">
+                </div>
+            </div>
+
             <div class="form-group">
                 <label for="regEmail">이메일 주소</label>
                 <div class="input-wrapper">
@@ -150,6 +210,7 @@
                     <input type="email" id="regEmail" placeholder="example@email.com">
                 </div>
             </div>
+
             <div class="form-group">
                 <label for="regPw">비밀번호</label>
                 <div class="input-wrapper">
@@ -157,13 +218,20 @@
                     <input type="password" id="regPw" placeholder="영문, 숫자 포함 6자리 이상">
                 </div>
             </div>
+
             <div class="form-group">
                 <label for="regPwConfirm">비밀번호 확인</label>
                 <div class="input-wrapper">
                     <i class="fas fa-check-double"></i>
-                    <input type="password" id="regPwConfirm" placeholder="비밀번호를 한 번 더 입력하세요" onkeypress="if(event.keyCode==13) doSignup()">
+                    <input type="password" id="regPwConfirm" placeholder="비밀번호를 한 번 더 입력하세요">
                 </div>
             </div>
+
+            <div class="form-group checkbox-group">
+                <input type="checkbox" id="regPrivacyConsent" required>
+                <label for="regPrivacyConsent">[필수] 개인정보 수집 및 이용에 동의합니다.</label>
+            </div>
+
             <button class="btn-auth-submit" onclick="doSignup()">가입 완료하기</button>
         </div>
     </div>
@@ -173,7 +241,6 @@
     <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
 
     <script>
-        // 파이어베이스 인증 정보 설정 및 초기화
         const firebaseConfig = {
             apiKey: "AIzaSyCEXaaN4-iqvyMtYGuwDSH6veisYXYJqR4",
             authDomain: "capstonedesign-45ec4.firebaseapp.com",
@@ -184,12 +251,12 @@
         };
         firebase.initializeApp(firebaseConfig);
         const auth = firebase.auth();
+        const db = firebase.firestore();
     </script>
 
     <script src="script.js"></script>
 
     <script>
-        // 로그인 <-> 회원가입 탭 전환 스크립트
         function switchTab(type) {
             const loginTab = document.getElementById('tab-login');
             const regTab = document.getElementById('tab-register');
